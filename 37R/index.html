@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Tic Tac Toe | Multiplayer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="container">
+        <!-- Main Menu -->
+        <div id="menu-screen" class="screen active">
+            <h1 class="glitch-text">NEON<span>TTT</span></h1>
+            <p class="subtitle">Multiplayer Tic Tac Toe</p>
+            
+            <div class="menu-actions">
+                <button id="btn-create" class="btn primary">Spiel Erstellen</button>
+                <div class="divider">oder</div>
+                <div class="join-group">
+                    <input type="text" id="join-code" placeholder="Code eingeben..." maxlength="6">
+                    <button id="btn-join" class="btn secondary">Beitreten</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Waiting Screen -->
+        <div id="waiting-screen" class="screen">
+            <h2>Warte auf Gegner...</h2>
+            <div class="code-display-box">
+                <p>Dein Code:</p>
+                <div id="display-code" class="code-number">------</div>
+                <button id="btn-copy" class="btn-small">Kopieren</button>
+            </div>
+            <div class="loader"></div>
+            <button id="btn-cancel" class="btn-text">Abbrechen</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="player-info player-x active" id="p1-info">
+                    <span class="symbol">X</span>
+                    <span class="name">Du</span>
+                </div>
+                <div class="vs">VS</div>
+                <div class="player-info player-o" id="p2-info">
+                    <span class="symbol">O</span>
+                    <span class="name">Gegner</span>
+                </div>
+            </div>
+
+            <div class="game-board" id="board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+                <div class="win-line" id="win-line"></div>
+            </div>
+
+            <div id="status-msg" class="status-msg">Warte auf Zug...</div>
+            <button id="btn-quit" class="btn-text">Spiel verlassen</button>
+        </div>
+
+        <!-- Result Overlay -->
+        <div id="result-screen" class="overlay">
+            <div class="result-card">
+                <h2 id="result-title">Sieg!</h2>
+                <div id="result-symbol" class="result-symbol X">X</div>
+                <button id="btn-rematch" class="btn primary">Nochmal spielen</button>
+                <button id="btn-menu" class="btn-text">Hauptmenü</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
